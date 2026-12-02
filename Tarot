@@ -1,0 +1,726 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Tarot Tĩnh Tâm</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap">
+<style>
+/* Layout: một cột đọc hẹp; tiêu đề lớn bên trái, trải ba lá mẫu bên phải. Điểm nhấn duy nhất là mặt và lưng lá bài. */
+:root{
+  --font-display:"Cormorant Garamond","Playfair Display",Georgia,serif;
+  --font-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --bg:#ECEFF3; --surface:#F7F8FA; --surface-2:#E1E6EC; --fg:#16202B; --muted:#54606E; --line:#C5CCD5;
+  --accent:#8A2E3B; --accent-fg:#FFFFFF; --brass:#8A6A1B; --focus:#1F5FA8;
+  --face:#FAF8F3; --face-fg:#16202B;
+  --back-a:#22405A; --back-b:#13222F; --gold:#C9A24A;
+  --c-wands:#B5501F; --c-cups:#1F6FA5; --c-swords:#556375; --c-pentacles:#2C7A4D; --c-major:#8A6A1B;
+  --shadow:0 6px 18px rgba(22,32,43,.14);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1720; --surface:#17212C; --surface-2:#212D3A; --fg:#E7EAEE; --muted:#9BA7B4; --line:#2D3A48;
+    --accent:#E0959D; --accent-fg:#1A0E10; --brass:#D4AC4F; --focus:#7FB4F0;
+    --face:#1D2833; --face-fg:#E7EAEE;
+    --c-wands:#E58B5C; --c-cups:#72B3E4; --c-swords:#AAB7C7; --c-pentacles:#6CC08E; --c-major:#D4AC4F;
+    --shadow:0 6px 18px rgba(0,0,0,.45); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1720; --surface:#17212C; --surface-2:#212D3A; --fg:#E7EAEE; --muted:#9BA7B4; --line:#2D3A48;
+  --accent:#E0959D; --accent-fg:#1A0E10; --brass:#D4AC4F; --focus:#7FB4F0;
+  --face:#1D2833; --face-fg:#E7EAEE;
+  --c-wands:#E58B5C; --c-cups:#72B3E4; --c-swords:#AAB7C7; --c-pentacles:#6CC08E; --c-major:#D4AC4F;
+  --shadow:0 6px 18px rgba(0,0,0,.45); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:400 15px/1.65 var(--font-body);min-height:100%}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.12;text-wrap:balance;margin:0}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:980px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{border-bottom:1px solid var(--line);background:var(--surface)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding-block:12px}
+.brand{font-family:var(--font-display);font-size:1.55rem;font-weight:700;letter-spacing:.01em;text-decoration:none;color:var(--fg)}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{text-decoration:none;color:var(--muted);padding:7px 12px;border-radius:6px;font-weight:500;font-size:.92rem}
+.nav a[aria-current="page"]{background:var(--surface-2);color:var(--fg)}
+.nav a:hover{color:var(--fg)}
+main{padding-block:32px 56px}
+.view[hidden]{display:none}
+.eyebrow{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);font-weight:600}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:28px 48px;margin-bottom:32px}
+.hero-text{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.hero h1{font-size:clamp(2.2rem,6.5vw,3.6rem)}
+.hero p{color:var(--muted);max-width:52ch}
+.fan{flex:0 1 270px;min-width:0;display:flex;justify-content:center;padding:8px 4px 18px}
+.fan .tcard{width:92px;margin-inline:-12px;box-shadow:var(--shadow)}
+.fan .tcard:nth-child(1){transform:rotate(-9deg) translateY(8px)}
+.fan .tcard:nth-child(2){transform:translateY(-6px);z-index:1}
+.fan .tcard:nth-child(3){transform:rotate(9deg) translateY(8px)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,3vw,28px)}
+.field{display:flex;flex-direction:column;gap:8px;margin-bottom:22px;border:0;padding:0;min-width:0}
+.field>label,.field>legend{font-weight:600;font-size:.92rem;padding:0}
+.hint-s{font-size:.82rem;color:var(--muted)}
+textarea{width:100%;min-height:86px;resize:vertical;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 12px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:block;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:.9rem}
+.chip input:checked+span{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.chip input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+.spreads{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.sp{position:relative;min-width:0}
+.sp input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.sp div{height:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);display:flex;flex-direction:column;gap:3px}
+.sp b{font-weight:600;font-size:.92rem}
+.sp small{color:var(--muted);font-size:.82rem;line-height:1.45}
+.sp input:checked+div{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.sp input:focus-visible+div{outline:3px solid var(--focus);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.9rem}
+.check input{margin-top:5px;width:16px;height:16px;accent-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg);padding:11px 22px;border-radius:8px;font-weight:600;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;filter:none}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn.ghost:hover{background:var(--surface-2)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 20px;margin-bottom:16px}
+.sec-h h2{font-size:clamp(1.7rem,4.5vw,2.3rem)}
+.sec-h p{color:var(--muted);max-width:58ch}
+
+/* ---- lá bài ---- */
+.tcard{position:relative;width:100%;aspect-ratio:2/3;container-type:inline-size;background:var(--face);color:var(--face-fg);border:1px solid color-mix(in srgb,var(--sc,var(--c-major)) 60%,var(--line));border-radius:7px;--sc:var(--c-major)}
+.tcard.s-wands{--sc:var(--c-wands)}.tcard.s-cups{--sc:var(--c-cups)}.tcard.s-swords{--sc:var(--c-swords)}.tcard.s-pentacles{--sc:var(--c-pentacles)}
+.tc-in{position:absolute;inset:3%;border:1px solid color-mix(in srgb,var(--sc) 50%,transparent);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:3cqw 2.5cqw;text-align:center}
+.tc-top{font-size:8cqw;letter-spacing:.1em;text-transform:uppercase;color:var(--sc);font-weight:600;line-height:1}
+.tc-nm{font-family:var(--font-display);font-weight:700;font-size:9.5cqw;line-height:1.05;text-wrap:balance}
+.tcard .art{display:block;width:100%;height:auto;aspect-ratio:120/132;flex:none;border:1px solid #2B2A33;border-radius:2px}
+.tcard.rot{transform:rotate(180deg)}
+.cback{background:radial-gradient(circle at 50% 50%,var(--gold) 0 4.5%,transparent 5%),repeating-radial-gradient(circle at 50% 50%,transparent 0 8%,rgba(255,255,255,.14) 8% 9%),linear-gradient(160deg,var(--back-a),var(--back-b));border:1.5px solid var(--gold);border-radius:7px;box-shadow:inset 0 0 0 4px var(--back-b),inset 0 0 0 5px color-mix(in srgb,var(--gold) 70%,transparent)}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,150px));justify-content:center;gap:14px 12px;margin:6px 0 26px}
+.slot{display:flex;flex-direction:column;gap:8px;align-items:center;min-width:0}
+.slot-l{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center}
+.scene{width:100%;perspective:900px}
+.c3d{position:relative;aspect-ratio:2/3;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+.c3d.flipped{transform:rotateY(180deg)}
+.c3d>.cback,.c3d>.front{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.c3d>.front{transform:rotateY(180deg)}
+.c3d>.front .tcard{box-shadow:var(--shadow)}
+.empty{aspect-ratio:2/3;width:100%;border:2px dashed var(--line);border-radius:7px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-family:var(--font-display);font-size:1.8rem}
+.badge-r{font-size:.72rem;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 9px}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:7px;margin:14px 0 22px}
+.mini{aspect-ratio:2/3;padding:0;cursor:pointer;transition:transform .15s,opacity .2s}
+.mini:hover{transform:translateY(-5px)}
+.mini[disabled]{opacity:.18;cursor:default;transform:none}
+.prog{font-weight:600}
+.reading{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+.rd{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.rd header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.pos{font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}
+.rd h3{font-size:1.55rem}
+.rd h3 small{font-family:var(--font-body);font-size:.8rem;font-weight:400;color:var(--muted);margin-left:6px}
+.rd .lead{font-style:italic;color:var(--muted);font-size:.9rem}
+.rd .mean{max-width:66ch}
+.rd .tip{font-size:.86rem;color:var(--muted);max-width:66ch}
+.sum{border-left:3px solid var(--brass);padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:8px;max-width:70ch}
+.sum h3{font-size:1.5rem}
+.q-echo{margin:0 0 18px;display:flex;flex-direction:column;gap:6px}
+.q-echo blockquote{margin:0;font-family:var(--font-display);font-size:1.5rem;line-height:1.3;font-weight:500;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted)}
+.note{font-size:.82rem;color:var(--muted);max-width:66ch}
+.status{font-size:.85rem;color:var(--muted);min-height:1.4em}
+
+/* ---- thư viện ---- */
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px;margin-top:18px}
+.lib button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-width:0}
+.lib button:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:8px}
+.lib .tcard{transition:transform .15s}
+.lib button:hover .tcard{transform:translateY(-4px)}
+.lib .en{font-size:.72rem;color:var(--muted);text-align:center;overflow-wrap:anywhere}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(8,12,18,.66);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.modal[hidden]{display:none}
+.mp{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:12px;max-width:640px;width:100%;max-height:100%;overflow:auto;padding:22px;display:flex;flex-wrap:wrap;gap:20px;position:relative}
+.mp .mc{flex:0 0 150px;max-width:100%}
+.mp .mt{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.mp h2{font-size:2rem}
+.mp .lab{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--brass)}
+.x{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:1.2rem;line-height:1}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.guide .panel{display:flex;flex-direction:column;gap:8px}
+.guide h3{font-size:1.5rem}
+.guide p,.guide li{color:var(--muted);font-size:.92rem}
+.guide ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.guide b{color:var(--fg)}
+.src{margin-top:26px;font-size:.82rem;color:var(--muted)}
+.src a{color:var(--fg)}
+@media (prefers-reduced-motion:reduce){.c3d,.mini,.lib .tcard{transition:none}}
+</style>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#trai-bai">Tarot Tĩnh Tâm</a>
+  <nav class="nav" aria-label="Điều hướng">
+    <a href="#trai-bai" data-r="trai-bai">Trải bài</a>
+    <a href="#thu-vien" data-r="thu-vien">Thư viện 78 lá</a>
+    <a href="#cach-doc" data-r="cach-doc">Cách đọc bài</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+
+<section id="v-trai-bai" class="view">
+  <div id="st-setup">
+    <div class="hero">
+      <div class="hero-text">
+        <span class="eyebrow">Bộ bài Rider–Waite · 78 lá</span>
+        <h1>Hỏi một điều, rút vài lá</h1>
+        <p>Viết ra câu hỏi đang nằm trong đầu bạn, chọn kiểu trải bài và tự tay chọn những lá bài. Lời giải được viết bằng tiếng Việt, gắn với chủ đề và vị trí của từng lá.</p>
+      </div>
+      <div class="fan" id="fan" aria-hidden="true"></div>
+    </div>
+    <form id="setup" class="panel" autocomplete="off">
+      <div class="field">
+        <label for="q">Câu hỏi của bạn</label>
+        <textarea id="q" maxlength="200" placeholder="Ví dụ: Mình nên chú ý điều gì để công việc tháng tới thuận lợi hơn?"></textarea>
+        <span class="hint-s">Câu hỏi mở (bắt đầu bằng &ldquo;điều gì&rdquo;, &ldquo;như thế nào&rdquo;) cho kết quả dễ suy ngẫm hơn câu hỏi có hoặc không. Có thể để trống.</span>
+      </div>
+      <fieldset class="field"><legend>Chủ đề</legend><div class="chips" id="topics"></div></fieldset>
+      <fieldset class="field"><legend>Kiểu trải bài</legend><div class="spreads" id="spreads"></div></fieldset>
+      <div class="field"><label class="check"><input type="checkbox" id="allowRev" checked><span>Cho phép lá bài ngược. Người mới học có thể tắt mục này để chỉ đọc nghĩa xuôi.</span></label></div>
+      <div class="actions"><button class="btn" type="submit">Xào bài</button></div>
+    </form>
+    <p class="note" style="margin-top:14px">Tarot là công cụ để suy ngẫm và nhìn lại bản thân, không phải lời tiên đoán chắc chắn. Với các quyết định về sức khỏe, pháp lý hay tiền bạc, hãy hỏi chuyên gia.</p>
+  </div>
+
+  <div id="st-pick" hidden>
+    <div class="sec-h"><div><span class="eyebrow">Bước 2</span><h2>Chọn lá bài của bạn</h2></div><p id="pickHelp"></p></div>
+    <div class="slots" id="pickSlots"></div>
+    <div class="actions"><span class="prog" id="prog"></span><button class="btn" id="reveal" type="button" disabled>Lật bài</button><button class="btn ghost" id="redo" type="button">Chọn lại</button></div>
+    <div class="status" id="pickStatus" aria-live="polite"></div>
+    <div class="deck" id="deck" role="group" aria-label="78 lá bài úp"></div>
+  </div>
+
+  <div id="st-result" hidden>
+    <div class="q-echo" id="qEcho"></div>
+    <div class="slots" id="resSlots"></div>
+    <div class="reading" id="reading"></div>
+    <div class="actions" style="margin-top:22px"><button class="btn" id="again" type="button">Trải bài mới</button><button class="btn ghost" id="copy" type="button">Sao chép kết quả</button><span class="status" id="copyMsg" aria-live="polite"></span></div>
+  </div>
+</section>
+
+<section id="v-thu-vien" class="view" hidden>
+  <div class="sec-h"><div><span class="eyebrow">Học bài</span><h2>Thư viện 78 lá</h2></div><p>Bấm vào một lá để xem nghĩa xuôi và nghĩa ngược. Hãy bắt đầu với 22 lá Ẩn Chính, sau đó học dần bốn bộ.</p></div>
+  <div class="chips" id="libFilter" role="radiogroup" aria-label="Lọc theo bộ"></div>
+  <div class="lib" id="lib"></div>
+</section>
+
+<section id="v-cach-doc" class="view" hidden>
+  <div class="sec-h"><div><span class="eyebrow">Nhập môn</span><h2>Cách đọc bài Tarot</h2></div><p>Những điều cần biết trước khi đọc kết quả của mình.</p></div>
+  <div class="guide">
+    <div class="panel"><h3>Cấu trúc bộ bài</h3><p>Một bộ Tarot đầy đủ có 78 lá, chia làm hai nhóm.</p><ul><li><b>22 lá Ẩn Chính (Major Arcana)</b>, đánh số từ 0 đến 21, nói về những chủ đề lớn và bước ngoặt của đời người.</li><li><b>56 lá Ẩn Phụ (Minor Arcana)</b>, chia làm bốn bộ, nói về việc thường ngày: cảm xúc, suy nghĩ, công việc, tiền bạc.</li></ul></div>
+    <div class="panel"><h3>Bốn bộ Ẩn Phụ</h3><ul><li><b>Gậy (Wands)</b>, hành Lửa: năng lượng, đam mê, hành động.</li><li><b>Cốc (Cups)</b>, hành Nước: cảm xúc, tình cảm, trực giác.</li><li><b>Kiếm (Swords)</b>, hành Khí: tư duy, lời nói, xung đột.</li><li><b>Tiền (Pentacles)</b>, hành Đất: tiền bạc, công việc, vật chất.</li></ul><p>Mỗi bộ có 14 lá: Át đến Mười, cùng bốn lá hình người là Thị Vệ, Hiệp Sĩ, Hoàng Hậu và Vua.</p></div>
+    <div class="panel"><h3>Bài xuôi và bài ngược</h3><p>Lá bài quay đúng chiều gọi là xuôi, lá bị lộn đầu là ngược. Nghĩa ngược không có nghĩa là xui. Nó thường chỉ một sự chậm lại, bị cản trở hoặc một điều đang diễn ra bên trong. Người mới học nên đọc nghĩa xuôi trước, quen rồi mới thêm bài ngược.</p></div>
+    <div class="panel"><h3>Đọc một lá bài</h3><ul><li>Lá thuộc nhóm nào: Ẩn Chính, Ẩn Phụ hay lá hình người?</li><li>Xuôi hay ngược?</li><li>Lá nằm ở vị trí nào trong trải bài?</li><li>Câu hỏi và chủ đề bạn đang hỏi là gì?</li><li>Các lá cạnh nhau kể câu chuyện nào khi đọc liền?</li></ul></div>
+    <div class="panel"><h3>Các kiểu trải bài</h3><ul><li><b>1 lá</b>: lời nhắc nhanh cho một ngày hay một câu hỏi.</li><li><b>3 lá Quá khứ – Hiện tại – Tương lai</b>: hiểu diễn biến của một tình huống.</li><li><b>3 lá Lựa chọn A – B – Lời khuyên</b>: khi phân vân giữa hai hướng đi.</li><li><b>5 lá Toàn cảnh</b>: nhìn tình huống từ nhiều phía.</li></ul></div>
+    <div class="panel"><h3>Dùng Tarot cho tỉnh táo</h3><p>Không có lá bài nào tốt hoàn toàn hay xấu hoàn toàn. Lá bài đẹp không đảm bảo mọi chuyện suôn sẻ, và lá bài khó không phải bản án. Hãy xem kết quả như một tấm gương để bạn nhìn lại mình, rồi tự quyết định. Đừng rút lại nhiều lần cho cùng một câu hỏi chỉ vì chưa vừa ý.</p></div>
+  </div>
+  <p class="src">Nội dung được tổng hợp từ các tài liệu nhập môn tiếng Việt và tiếng Anh như <a href="https://jobsgo.vn/blog/y-nghia-78-la-bai-tarot/" target="_blank" rel="noopener">JobsGO</a>, <a href="https://fptshop.com.vn/tin-tuc/dien-may/y-nghia-78-la-bai-tarot-168493" target="_blank" rel="noopener">FPT Shop</a> và <a href="https://biddytarot.com/" target="_blank" rel="noopener">Biddy Tarot</a>, rồi viết lại bằng lời riêng. Ý nghĩa mỗi lá có thể khác nhau giữa các trường phái.</p>
+</section>
+</main>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mp"><button class="x" id="mClose" type="button" aria-label="Đóng">&times;</button><div class="mc" id="mCard"></div><div class="mt" id="mText"></div></div>
+</div>
+
+<script>
+"use strict";
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function rnd(n){try{var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1);var t=a[i];a[i]=a[j];a[j]=t}return a}
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+var ROM=["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
+var MAJORS=[
+["The Fool","Chàng Hề","Khởi đầu mới, tự do, dám liều và tin vào hành trình phía trước.","Hấp tấp, thiếu cân nhắc, hoặc sợ bước ra khỏi vùng quen thuộc."],
+["The Magician","Nhà Ảo Thuật","Bạn có đủ nguồn lực và kỹ năng. Hãy biến ý định thành hành động.","Tài năng chưa được dùng đúng chỗ, thiếu tập trung hoặc thiếu minh bạch."],
+["The High Priestess","Nữ Tư Tế","Hãy lắng nghe trực giác. Điều chưa nói ra có giá trị, nên kiên nhẫn quan sát.","Bỏ qua tiếng nói bên trong, hoặc có thông tin còn bị che giấu."],
+["The Empress","Nữ Hoàng","Nuôi dưỡng, sung túc và sáng tạo. Một giai đoạn đơm hoa kết trái.","Quên chăm sóc bản thân, phụ thuộc vào người khác hoặc bế tắc sáng tạo."],
+["The Emperor","Hoàng Đế","Trật tự, kỷ luật, cấu trúc vững chắc và khả năng lãnh đạo.","Cứng nhắc, kiểm soát quá mức hoặc thiếu quyền tự chủ."],
+["The Hierophant","Giáo Hoàng","Truyền thống, người thầy và giá trị chuẩn mực. Học hỏi từ hệ thống đã có.","Muốn phá khuôn, nghi ngờ quy tắc cũ và tìm con đường riêng."],
+["The Lovers","Cặp Đôi","Sự gắn kết, hài hòa và một lựa chọn đúng với giá trị của bạn.","Mất cân bằng, bất đồng giá trị hoặc chần chừ trước lựa chọn quan trọng."],
+["The Chariot","Cỗ Xe","Ý chí, quyết tâm và chiến thắng nhờ giữ vững phương hướng.","Mất kiểm soát, đi nhiều hướng cùng lúc hoặc nóng vội."],
+["Strength","Sức Mạnh","Sức mạnh nội tâm, lòng kiên nhẫn và sự dịu dàng đủ để vượt thử thách.","Tự ti, kiệt sức hoặc để cảm xúc lấn át."],
+["The Hermit","Ẩn Sĩ","Thời gian tĩnh tâm, tìm câu trả lời từ bên trong.","Cô lập quá mức, hoặc né tránh việc nhìn lại bản thân."],
+["Wheel of Fortune","Bánh Xe Vận Mệnh","Vận may xoay chuyển, một chu kỳ mới đang đến. Hãy thích nghi.","Trì hoãn, chống lại thay đổi hoặc gặp xui rủi tạm thời."],
+["Justice","Công Lý","Công bằng, sự thật và hệ quả của lựa chọn. Hãy quyết định sáng suốt.","Thiếu công bằng, né tránh trách nhiệm hoặc phán xét vội vàng."],
+["The Hanged Man","Người Treo Ngược","Dừng lại, buông bỏ và nhìn vấn đề từ một góc độ khác.","Trì trệ vô ích, hy sinh không cần thiết hoặc kháng cự việc buông bỏ."],
+["Death","Thần Chết","Kết thúc để mở đường cho khởi đầu mới. Đây là sự chuyển hóa sâu sắc, không phải điềm gở.","Bám víu vào cái đã qua, sợ thay đổi hoặc sự chuyển đổi bị trì hoãn."],
+["Temperance","Tiết Chế","Cân bằng, điều độ và hài hòa. Hãy đi từng bước một.","Mất cân bằng, thái quá hoặc thiếu kiên nhẫn."],
+["The Devil","Ác Quỷ","Ràng buộc, cám dỗ hoặc thói quen khiến bạn mất tự do. Hãy nhìn thẳng vào nó.","Bắt đầu thoát khỏi ràng buộc, giành lại quyền chủ động."],
+["The Tower","Tòa Tháp","Biến cố bất ngờ phá bỏ nền móng cũ. Đau nhưng mở đường cho sự thật.","Né tránh thay đổi cần thiết, hoặc hậu quả kéo dài âm ỉ."],
+["The Star","Ngôi Sao","Hy vọng, chữa lành và niềm tin vào tương lai.","Mất niềm tin, thiếu động lực hoặc cảm giác lạc hướng."],
+["The Moon","Mặt Trăng","Điều chưa rõ ràng, lo âu và ảo giác. Hãy tin trực giác nhưng kiểm chứng bằng thực tế.","Sự thật dần sáng tỏ, nỗi sợ nguôi bớt."],
+["The Sun","Mặt Trời","Niềm vui, thành công, năng lượng tích cực và sự rõ ràng.","Niềm vui tạm bị che mờ, kỳ vọng quá cao hoặc lạc quan thái quá."],
+["Judgement","Phán Xét","Tiếng gọi thức tỉnh: nhìn lại quá khứ và quyết định một khởi đầu mới.","Tự trách, nghi ngờ bản thân hoặc bỏ lỡ lời kêu gọi thay đổi."],
+["The World","Thế Giới","Hoàn thành một chu kỳ, trọn vẹn và đạt được mục tiêu.","Chưa hoàn tất, còn thiếu một bước cuối cùng để khép lại."]
+];
+var SUITS={
+wands:{en:"Wands",vi:"Gậy",el:"Lửa",kw:"năng lượng, đam mê, hành động"},
+cups:{en:"Cups",vi:"Cốc",el:"Nước",kw:"cảm xúc, tình cảm, trực giác"},
+swords:{en:"Swords",vi:"Kiếm",el:"Khí",kw:"tư duy, lời nói, xung đột"},
+pentacles:{en:"Pentacles",vi:"Tiền",el:"Đất",kw:"tiền bạc, công việc, vật chất"}
+};
+var RANKS=[["Ace","Át","A"],["Two","Hai","2"],["Three","Ba","3"],["Four","Bốn","4"],["Five","Năm","5"],["Six","Sáu","6"],["Seven","Bảy","7"],["Eight","Tám","8"],["Nine","Chín","9"],["Ten","Mười","10"],["Page","Thị Vệ","Thị"],["Knight","Hiệp Sĩ","Hiệp"],["Queen","Hoàng Hậu","Hậu"],["King","Vua","Vua"]];
+var MIN={
+wands:[
+["Tia lửa cảm hứng, cơ hội và động lực mới.","Chậm trễ, thiếu động lực hoặc ý tưởng chưa chín."],
+["Lập kế hoạch và cân nhắc tầm nhìn dài hạn trước khi bước ra.","Sợ rủi ro, kế hoạch thiếu rõ ràng hoặc ở yên trong vùng an toàn."],
+["Kế hoạch bắt đầu có kết quả, mở rộng và chờ tin tốt.","Chậm trễ, kỳ vọng không khớp hoặc thiếu tầm nhìn."],
+["Ăn mừng, ổn định, sum họp và một cột mốc đáng nhớ.","Bất ổn trong gia đình hoặc nhóm, buổi ăn mừng bị hoãn."],
+["Cạnh tranh, bất đồng ý kiến và những va chạm nhỏ.","Né tránh xung đột, hoặc căng thẳng được hóa giải."],
+["Chiến thắng, được công nhận và tự tin.","Thiếu sự công nhận, kiêu ngạo hoặc thất bại tạm thời."],
+["Giữ vững lập trường, bảo vệ thành quả trước thử thách.","Kiệt sức vì phải phòng thủ, dễ nhượng bộ."],
+["Mọi việc tiến nhanh, tin tức và hành động dồn dập.","Trì hoãn, rối loạn hoặc vội vàng sinh sai sót."],
+["Gần đến đích, bền bỉ dù mệt mỏi. Đừng bỏ cuộc vào phút cuối.","Kiệt sức, đa nghi hoặc muốn bỏ cuộc."],
+["Gánh nặng trách nhiệm. Hãy biết chia sẻ bớt việc.","Buông bớt gánh nặng, hoặc quá tải đến mức sụp đổ."],
+["Tin tức hứng khởi, tò mò và sẵn sàng thử điều mới.","Thiếu định hướng, thiếu kiên nhẫn hoặc ý tưởng chưa thực tế."],
+["Hành động quyết liệt, đam mê và phiêu lưu.","Bốc đồng, nóng nảy hoặc thiếu kiên trì."],
+["Tự tin, ấm áp, quyến rũ và đầy sáng tạo.","Ghen tị, thiếu tự tin hoặc dễ nổi nóng."],
+["Người lãnh đạo có tầm nhìn, truyền cảm hứng và dám chịu trách nhiệm.","Độc đoán, bốc đồng hoặc kỳ vọng quá cao."]],
+cups:[
+["Cảm xúc mới, tình yêu mở lòng và lòng trắc ẩn.","Cảm xúc bị dồn nén, khó mở lòng."],
+["Kết nối, sự hòa hợp và tình cảm hai chiều.","Mất cân bằng, hiểu lầm hoặc chia xa."],
+["Tình bạn, niềm vui và những buổi tụ họp.","Quá đà, lời đồn hoặc nhóm bạn xa cách."],
+["Chán nản, thờ ơ, bỏ lỡ cơ hội vì mải nhìn điều mình còn thiếu.","Thoát khỏi sự trì trệ, nhận ra cơ hội mới."],
+["Nuối tiếc và mất mát. Hãy nhìn những gì vẫn còn lại.","Chấp nhận mất mát và bắt đầu đi tiếp."],
+["Hoài niệm, kỷ niệm đẹp và lòng tốt giản dị.","Mắc kẹt trong quá khứ hoặc kỳ vọng ngây thơ."],
+["Nhiều lựa chọn và mơ mộng. Hãy phân biệt ảo tưởng với thực tế.","Bắt đầu nhìn rõ và quyết định chọn một hướng."],
+["Rời bỏ điều không còn nuôi dưỡng mình để tìm ý nghĩa sâu hơn.","Sợ ra đi, quanh quẩn một chỗ hoặc bỏ đi quá vội."],
+["Mãn nguyện, điều ước thành hiện thực.","Thỏa mãn nông cạn hoặc tham lam."],
+["Hạnh phúc gia đình, hòa hợp và viên mãn về cảm xúc.","Bất hòa trong gia đình, hạnh phúc chưa như kỳ vọng."],
+["Thông điệp tình cảm, trực giác và sự ngây thơ.","Quá nhạy cảm, mơ mộng hoặc tin tức không như ý."],
+["Lãng mạn, lời mời hoặc đề nghị. Theo đuổi bằng trái tim.","Hứa suông, đa cảm hoặc thất thường."],
+["Thấu cảm, dịu dàng và trực giác sâu sắc.","Quá lệ thuộc cảm xúc, hoặc kiệt sức vì chăm lo người khác."],
+["Trưởng thành về cảm xúc, bình tĩnh, biết cân bằng lý trí với trái tim.","Kìm nén cảm xúc, thao túng hoặc thất thường."]],
+swords:[
+["Sự thật rõ ràng và bước ngoặt trong tư duy.","Rối trí, thông tin sai lệch hoặc phán đoán thiếu căn cứ."],
+["Khó quyết định, đang cân nhắc hai phía và cần thêm thông tin.","Lưỡng lự kéo dài, hoặc buộc phải đối diện sự thật."],
+["Tổn thương, đau lòng. Nỗi buồn cần được thừa nhận.","Dần chữa lành, tha thứ hoặc kìm nén nỗi đau."],
+["Nghỉ ngơi, hồi phục và nạp lại năng lượng.","Kiệt sức, hoặc buộc phải hành động sớm."],
+["Xung đột, thắng thua và cái giá của việc hơn thua.","Hòa giải, hối hận hoặc buông bỏ cuộc tranh cãi."],
+["Chuyển tiếp, rời xa khó khăn để tìm sự bình yên.","Mắc kẹt, chưa thể buông bỏ hoặc hành trình bị cản trở."],
+["Mưu lược, làm việc một mình. Hãy coi chừng sự thiếu trung thực.","Sự thật lộ ra, thú nhận hoặc đổi chiến lược."],
+["Cảm giác bị mắc kẹt, phần lớn do suy nghĩ tự giới hạn.","Tự giải thoát, nhận ra mình có lựa chọn."],
+["Lo âu, mất ngủ và những nỗi sợ trong đầu.","Nỗi lo giảm bớt, biết tìm sự giúp đỡ."],
+["Kết thúc đau đớn, chạm đáy. Sau đó là hồi phục.","Hồi phục, buông bỏ, hoặc nỗi đau còn kéo dài."],
+["Tò mò, ham học hỏi và nhiều câu hỏi.","Nói thiếu suy nghĩ, tin đồn hoặc hay phán xét."],
+["Nhanh trí, thẳng thắn, hành động chớp nhoáng.","Hấp tấp, hung hăng hoặc nói năng vô ý."],
+["Sáng suốt, độc lập và giao tiếp rõ ràng.","Lạnh lùng, cay nghiệt hoặc quá phòng thủ."],
+["Lý trí, công bằng và quyền uy về trí tuệ.","Lạm dụng quyền lực, lạnh nhạt hoặc phán xét khắt khe."]],
+pentacles:[
+["Cơ hội về tài chính, công việc hoặc một nền tảng vững chắc.","Bỏ lỡ cơ hội, kế hoạch tài chính thiếu thực tế."],
+["Cân bằng nhiều việc cùng lúc, linh hoạt xoay xở.","Quá tải, mất cân đối hoặc quản lý thiếu tổ chức."],
+["Hợp tác, tay nghề được ghi nhận và làm việc nhóm.","Thiếu phối hợp, chất lượng kém hoặc không được công nhận."],
+["Giữ chặt, tiết kiệm và cần cảm giác an toàn.","Quá keo kiệt, hoặc bắt đầu thả lỏng và chi tiêu."],
+["Khó khăn vật chất, cảm giác bị bỏ rơi. Hãy tìm sự trợ giúp.","Phục hồi dần, nhận được hỗ trợ."],
+["Cho và nhận, sự hào phóng và cân bằng.","Nợ nần, giúp đỡ có điều kiện hoặc bất công."],
+["Kiên nhẫn chờ kết quả. Hãy đánh giá lại công sức đã bỏ ra.","Nóng vội, công sức chưa được đền đáp hoặc thiếu tầm nhìn."],
+["Chăm chỉ, rèn luyện kỹ năng và tập trung.","Cầu toàn, chán nản hoặc làm việc thiếu tâm huyết."],
+["Độc lập, thịnh vượng và tận hưởng thành quả.","Phụ thuộc, chi tiêu quá tay hoặc đánh mất sự tự chủ."],
+["Thịnh vượng bền vững, di sản và gia đình ổn định.","Bất ổn tài chính, tranh chấp gia đình hoặc rủi ro dài hạn."],
+["Cơ hội học hỏi, kỹ năng mới và mục tiêu thực tế.","Thiếu tập trung, trì hoãn hoặc kế hoạch viển vông."],
+["Cần cù, đáng tin và tiến từng bước chắc chắn.","Trì trệ, bảo thủ hoặc cầu toàn."],
+["Thực tế, chu đáo và biết vun vén cuộc sống.","Lo toan quá mức hoặc bỏ bê bản thân."],
+["Thành đạt, ổn định tài chính và quản lý khôn ngoan.","Tham vật chất, bảo thủ hoặc khó khăn tài chính."]]
+};
+
+var DECK=[];
+MAJORS.forEach(function(m,i){DECK.push({id:i,group:"major",num:i,rom:ROM[i],en:m[0],vi:m[1],up:m[2],rev:m[3]})});
+["wands","cups","swords","pentacles"].forEach(function(s,si){MIN[s].forEach(function(m,j){var r=RANKS[j];DECK.push({id:22+si*14+j,group:s,rank:j,label:r[2],en:r[0]+" of "+SUITS[s].en,vi:r[1]+" "+SUITS[s].vi,up:m[0],rev:m[1]})})});
+
+var TOPICS=[["tq","Tổng quát"],["ty","Tình yêu"],["sn","Sự nghiệp"],["tc","Tài chính"],["bt","Bản thân"]];
+var TOPIC_NAME={};TOPICS.forEach(function(t){TOPIC_NAME[t[0]]=t[1]});
+var HINT={
+tq:{major:"Lá Ẩn Chính báo hiệu một chủ đề lớn trong cuộc sống của bạn lúc này.",wands:"Bộ Gậy nhắc đến năng lượng, nhiệt huyết và hành động.",cups:"Bộ Cốc nói về cảm xúc, các mối quan hệ và trực giác.",swords:"Bộ Kiếm liên quan đến suy nghĩ, lời nói và quyết định.",pentacles:"Bộ Tiền gắn với công việc, vật chất và những điều thực tế."},
+ty:{major:"Trong tình cảm, đây là một bài học hoặc bước ngoặt đáng chú ý.",wands:"Về tình cảm: đam mê, sự chủ động và cả sự bốc đồng.",cups:"Về tình cảm: đây là bộ bài gần với trái tim và sự kết nối nhất.",swords:"Về tình cảm: hãy chú ý cách hai người trò chuyện và những hiểu lầm.",pentacles:"Về tình cảm: sự bền vững, cam kết và những điều thực tế trong mối quan hệ."},
+sn:{major:"Trong công việc, đây là giai đoạn chuyển mình hoặc một bài học lớn về hướng đi.",wands:"Về sự nghiệp: tham vọng, dự án mới và sức bật.",cups:"Về sự nghiệp: động lực bên trong và các mối quan hệ nơi làm việc.",swords:"Về sự nghiệp: kế hoạch, giao tiếp và những quyết định cần tỉnh táo.",pentacles:"Về sự nghiệp: kỹ năng, kết quả cụ thể và sự ổn định."},
+tc:{major:"Về tài chính, đây là giai đoạn có thể thay đổi cách bạn nhìn nhận tiền bạc.",wands:"Về tài chính: cơ hội bỏ sức ra, nhưng cần kiểm soát sự liều lĩnh.",cups:"Về tài chính: hãy chú ý việc chi tiêu theo cảm xúc.",swords:"Về tài chính: cần phân tích kỹ và tránh quyết định vội.",pentacles:"Về tài chính: bộ bài nói trực tiếp về tiền bạc, tiết kiệm và nền tảng."},
+bt:{major:"Về bản thân, đây là chủ đề lớn trong hành trình trưởng thành của bạn.",wands:"Về bản thân: nguồn năng lượng và đam mê đang muốn được thể hiện.",cups:"Về bản thân: điều bạn cảm nhận và cần được lắng nghe.",swords:"Về bản thân: cách bạn suy nghĩ và tự nói chuyện với chính mình.",pentacles:"Về bản thân: thói quen, sức khỏe và sự chăm sóc nền tảng cuộc sống."}
+};
+var REFLECT={tq:"Nếu chỉ chọn một việc nhỏ để làm trong tuần này, bạn sẽ chọn việc gì?",ty:"Bạn thật sự cần gì ở mối quan hệ này, và đã nói điều đó ra chưa?",sn:"Bước nhỏ nào trong công việc, nếu làm đều đặn, sẽ đưa bạn đến gần điều bạn muốn?",tc:"Khoản chi hoặc thói quen tiền bạc nào bạn có thể điều chỉnh ngay từ hôm nay?",bt:"Điều gì trong bạn đang cần được lắng nghe nhiều hơn?"};
+var SPREADS={
+"1":{name:"1 lá · Thông điệp",desc:"Một lá cho câu hỏi nhanh hoặc lời nhắc trong ngày.",pos:[["Thông điệp","Thông điệp dành cho câu hỏi của bạn"]]},
+"3":{name:"3 lá · Quá khứ, Hiện tại, Tương lai",desc:"Hiểu diễn biến của một tình huống.",pos:[["Quá khứ","Điều đã góp phần tạo nên hoàn cảnh hiện tại"],["Hiện tại","Năng lượng đang bao quanh bạn lúc này"],["Tương lai","Hướng đi có khả năng xảy ra nếu mọi thứ giữ nguyên"]]},
+"c":{name:"3 lá · Lựa chọn A, B, Lời khuyên",desc:"Khi bạn đang phân vân giữa hai hướng đi.",pos:[["Lựa chọn A","Năng lượng và hệ quả của hướng đi thứ nhất"],["Lựa chọn B","Năng lượng và hệ quả của hướng đi thứ hai"],["Lời khuyên","Điều giúp bạn quyết định sáng suốt hơn"]]},
+"5":{name:"5 lá · Toàn cảnh",desc:"Nhìn một tình huống từ nhiều phía.",pos:[["Hiện tại","Bản chất của tình huống"],["Thử thách","Điều đang cản trở hoặc cần vượt qua"],["Nền tảng","Gốc rễ và điều bạn đang dựa vào"],["Lời khuyên","Điều nên làm"],["Hướng đi","Kết quả có thể đến"]]}
+};
+
+/* ---- vẽ lá bài: mỗi lá một cảnh SVG (khung 120x132) ---- */
+var K="#2B2A33";
+function N(v){return Math.round(v*10)/10}
+function st(f,s,w){return ' fill="'+f+'"'+(s==="none"?'':' stroke="'+(s||K)+'" stroke-width="'+(w||.8)+'"')}
+function R(x,y,w,h,f,s,w2){return '<rect x="'+N(x)+'" y="'+N(y)+'" width="'+N(w)+'" height="'+N(h)+'"'+st(f,s,w2)+'/>'}
+function Ci(x,y,r,f,s,w){return '<circle cx="'+N(x)+'" cy="'+N(y)+'" r="'+N(r)+'"'+st(f,s,w)+'/>'}
+function El(x,y,rx,ry,f,s,w){return '<ellipse cx="'+N(x)+'" cy="'+N(y)+'" rx="'+N(rx)+'" ry="'+N(ry)+'"'+st(f,s,w)+'/>'}
+function Pa(d,f,s,w){return '<path d="'+d+'"'+st(f,s,w)+'/>'}
+function Ln(x1,y1,x2,y2,c,w){return '<line x1="'+N(x1)+'" y1="'+N(y1)+'" x2="'+N(x2)+'" y2="'+N(y2)+'" stroke="'+c+'" stroke-width="'+N(w||1)+'" stroke-linecap="round"/>'}
+function Tx(x,y,t,sz,c){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="middle" font-family="Georgia,serif" font-weight="700">'+t+'</text>'}
+function Sky(id,a,b){return '<defs><linearGradient id="s'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs><rect width="120" height="132" fill="url(#s'+id+')"/>'}
+function Sp(x,y,r,f,s,n){n=n||8;var pts=[];for(var i=0;i<2*n;i++){var a=-Math.PI/2+i*Math.PI/n,rr=i%2?r*.45:r;pts.push(N(x+rr*Math.cos(a))+","+N(y+rr*Math.sin(a)))}return '<polygon points="'+pts.join(" ")+'"'+st(f,s||"none")+'/>'}
+function Cl(x,y,s,c){c=c||"#fff";return Ci(x,y,7*s,c,"none")+Ci(x+8*s,y+2*s,9*s,c,"none")+Ci(x+18*s,y,7*s,c,"none")+R(x-4*s,y+2*s,28*s,6*s,c,"none")}
+function Moon(x,y,r,f){return Pa("M"+x+" "+(y-r)+"A"+r+" "+r+" 0 1 0 "+x+" "+(y+r)+"A"+N(r*.7)+" "+N(r*.7)+" 0 1 1 "+x+" "+(y-r)+"Z",f,"#8A7A3A",.6)}
+function Wings(x,y,s,c1,c2){
+  var L="M"+x+" "+y+"C"+N(x-12*s)+" "+N(y-26*s)+" "+N(x-36*s)+" "+N(y-18*s)+" "+N(x-32*s)+" "+N(y+12*s)+"C"+N(x-22*s)+" "+N(y+4*s)+" "+N(x-10*s)+" "+N(y+12*s)+" "+x+" "+N(y+18*s)+"Z";
+  var Rr="M"+x+" "+y+"C"+N(x+12*s)+" "+N(y-26*s)+" "+N(x+36*s)+" "+N(y-18*s)+" "+N(x+32*s)+" "+N(y+12*s)+"C"+N(x+22*s)+" "+N(y+4*s)+" "+N(x+10*s)+" "+N(y+12*s)+" "+x+" "+N(y+18*s)+"Z";
+  return Pa(L,c1)+Pa(Rr,c1)+Pa("M"+x+" "+N(y+4*s)+"C"+N(x-14*s)+" "+N(y-4*s)+" "+N(x-26*s)+" "+N(y)+" "+N(x-27*s)+" "+N(y+10*s)+"C"+N(x-16*s)+" "+N(y+6*s)+" "+N(x-8*s)+" "+N(y+10*s)+" "+x+" "+N(y+14*s)+"Z",c2,"none")+Pa("M"+x+" "+N(y+4*s)+"C"+N(x+14*s)+" "+N(y-4*s)+" "+N(x+26*s)+" "+N(y)+" "+N(x+27*s)+" "+N(y+10*s)+"C"+N(x+16*s)+" "+N(y+6*s)+" "+N(x+8*s)+" "+N(y+10*s)+" "+x+" "+N(y+14*s)+"Z",c2,"none");
+}
+function Pe(x,fy,s,robe,o){
+  o=o||{};var sk=o.skin||"#F0C8A0",h=o.hair||"#5A3A1E",out="";
+  var sh=fy-31*s;
+  if(o.arm==="up")out+=Ln(x+6*s,sh,x+15*s,fy-52*s,robe,3.2*s)+Ln(x-6*s,sh,x-9*s,fy-16*s,robe,3.2*s);
+  else if(o.arm==="out")out+=Ln(x-6*s,sh,x-19*s,fy-27*s,robe,3.2*s)+Ln(x+6*s,sh,x+19*s,fy-27*s,robe,3.2*s);
+  else if(o.arm==="both")out+=Ln(x-6*s,sh,x-16*s,fy-52*s,robe,3.2*s)+Ln(x+6*s,sh,x+16*s,fy-52*s,robe,3.2*s);
+  else out+=Ln(x-7*s,sh,x-10*s,fy-16*s,robe,3.2*s)+Ln(x+7*s,sh,x+10*s,fy-16*s,robe,3.2*s);
+  out+=Pa("M"+N(x-7*s)+" "+N(fy-34*s)+"L"+N(x+7*s)+" "+N(fy-34*s)+"L"+N(x+11*s)+" "+N(fy)+"L"+N(x-11*s)+" "+N(fy)+"Z",robe);
+  out+=Ci(x,fy-40*s,5*s,sk);
+  out+=Pa("M"+N(x-5.3*s)+" "+N(fy-41*s)+"A"+N(5.3*s)+" "+N(5.3*s)+" 0 0 1 "+N(x+5.3*s)+" "+N(fy-41*s)+"Z",h,"none");
+  if(o.crown)out+=Pa("M"+N(x-4.6*s)+" "+N(fy-44*s)+"L"+N(x-4.6*s)+" "+N(fy-51*s)+"L"+N(x-2*s)+" "+N(fy-47.5*s)+"L"+x+" "+N(fy-52*s)+"L"+N(x+2*s)+" "+N(fy-47.5*s)+"L"+N(x+4.6*s)+" "+N(fy-51*s)+"L"+N(x+4.6*s)+" "+N(fy-44*s)+"Z",o.crown,"#8A6212",.5);
+  return out;
+}
+function Ho(x,y,s,col,dir){
+  var d=dir<0?-1:1;
+  return '<g transform="translate('+x+' '+y+') scale('+N(s*d)+' '+s+')">'+
+   Pa("M-21 -3C-31 0 -29 14 -26 22C-24 12 -22 5 -21 -3Z",col)+
+   Ln(-14,6,-15,25,col,3.4)+Ln(-8,7,-8,25,col,3.4)+Ln(10,7,10,25,col,3.4)+Ln(16,6,18,25,col,3.4)+
+   El(0,0,22,9.5,col)+
+   Pa("M13 -5L22 -22L31 -20L30 -11L21 -1Z",col)+Pa("M22 -22L34 -17L37 -9L29 -8Z",col)+Ci(30,-15,1,K,"none")+Pa("M22 -22L21 -28L25 -23Z",col)+
+   '</g>';
+}
+/* biểu tượng bốn bộ (khung 100x100) */
+function sym100(g){
+  if(g==="wands")return '<rect x="45" y="4" width="10" height="92" rx="4" fill="#7A4B22" stroke="#3B2410" stroke-width="2.5"/><path d="M50 30C34 26 28 14 30 2C42 4 50 16 50 30Z" fill="#4E9A3B" stroke="#2B5A20" stroke-width="2"/><path d="M50 48C66 44 72 32 70 20C58 22 50 34 50 48Z" fill="#4E9A3B" stroke="#2B5A20" stroke-width="2"/><path d="M50 68C38 65 32 56 34 48C44 50 50 58 50 68Z" fill="#4E9A3B" stroke="#2B5A20" stroke-width="2"/>';
+  if(g==="cups")return '<path d="M18 16H82C82 46 70 62 50 64C30 62 18 46 18 16Z" fill="#E7B93F" stroke="#8A6212" stroke-width="3"/><path d="M26 26H74" stroke="#F7E08A" stroke-width="4" stroke-linecap="round"/><rect x="45" y="64" width="10" height="18" fill="#E7B93F" stroke="#8A6212" stroke-width="3"/><ellipse cx="50" cy="90" rx="22" ry="6" fill="#E7B93F" stroke="#8A6212" stroke-width="3"/>';
+  if(g==="swords")return '<path d="M50 2L59 16V62H41V16Z" fill="#DDE2EA" stroke="#5E6672" stroke-width="3"/><path d="M50 8V60" stroke="#fff" stroke-width="2"/><rect x="26" y="62" width="48" height="8" rx="3" fill="#C9A227" stroke="#8A6212" stroke-width="3"/><rect x="45" y="70" width="10" height="18" fill="#5A3A1A" stroke="#2B1A0A" stroke-width="2.5"/><circle cx="50" cy="93" r="5" fill="#C9A227" stroke="#8A6212" stroke-width="3"/>';
+  return '<circle cx="50" cy="50" r="42" fill="#E7B93F" stroke="#8A6212" stroke-width="4"/><circle cx="50" cy="50" r="34" fill="none" stroke="#B88A1E" stroke-width="2.5"/><polygon points="50,20 67.6,74.3 21.5,40.7 78.5,40.7 32.4,74.3" fill="#F2D06A" stroke="#8A6212" stroke-width="3"/>';
+}
+function symArt(g,x,y,s,rot){return '<g transform="translate('+N(x)+' '+N(y)+') rotate('+(rot||0)+') scale('+s+') translate(-50 -50)">'+sym100(g)+'</g>'}
+
+var ART_MAJOR=[
+/* 0 Chàng Hề */
+function(i){return Sky(i,"#F6D95E","#FAEAA8")+Ci(98,24,11,"#FFF8E0","#E4B84A")+Pa("M0 98L22 62L40 80L54 66L74 98Z","#EFEDE8")+Pa("M52 98L86 58L120 98Z","#E2DFD8")+Pa("M0 100H76C78 112 72 122 74 132H0Z","#E8DFC8")+
+ El(32,96,9,5,"#fff")+Ci(24,92,4,"#fff")+Pa("M20 89L19 83L24 88Z","#fff")+Ln(28,100,28,104,"#fff",2)+Ln(38,100,38,104,"#fff",2)+
+ Ln(63,72,80,46,"#6B4A2A",1.6)+Ci(82,44,6,"#8A6F4A")+
+ Pe(54,100,.9,"#F6E8B0",{arm:"up",hair:"#8A5A2A"})+Ln(52,58,47,46,"#D93030",2)+Ci(44,86,2.6,"#fff")+R(48,66,12,3,"#C9A227","none")},
+/* 1 Nhà Ảo Thuật */
+function(i){return Sky(i,"#F5DE7C","#FBEFC0")+Pa("M60 20C52 8 40 8 40 20C40 32 52 32 60 20C68 8 80 8 80 20C80 32 68 32 60 20Z","none","#5A3A9A",1.6)+R(0,112,120,20,"#5C9A47","none")+
+ Pe(58,114,1.05,"#C2262E",{arm:"up",hair:"#6B3E1A"})+R(56,76,4,38,"#fff","none")+Ln(73,60,81,28,"#fff",2.4)+Ln(73,60,81,28,"#2B2A33",.5)+
+ R(22,90,64,6,"#7A4B22")+R(26,96,4,22,"#5A3818")+R(78,96,4,22,"#5A3818")+symArt("cups",33,82,.18)+symArt("swords",47,82,.18)+symArt("pentacles",62,82,.18)+symArt("wands",76,82,.18,90)+
+ Ci(12,118,2.4,"#D93A3A")+Ci(28,122,2.4,"#fff")+Ci(96,118,2.4,"#D93A3A")+Ci(108,123,2.4,"#fff")+Ci(104,108,2.4,"#fff")},
+/* 2 Nữ Tư Tế */
+function(i){var s=Sky(i,"#44639E","#2A4482")+R(22,12,76,106,"#3B5AA0","none");for(var r=0;r<5;r++)for(var c=0;c<4;c++)s+=Ci(32+c*18+(r%2)*9,22+r*18,2.6,"#D9534F","none");
+ return s+R(6,12,16,108,"#1D1D26")+R(98,12,16,108,"#F3F2EC")+Tx(14,62,"B",9,"#fff")+Tx(106,62,"J",9,"#222")+
+ Pe(60,116,1.5,"#B7CCEE",{hair:"#3A2A18"})+Pa("M48 70L72 70L72 74L48 74Z","#F3F2EC","none")+R(58,66,4,13,"#fff","none")+R(54,70,12,3,"#fff","none")+
+ Pa("M56 40A5 5 0 1 0 64 40A7 7 0 1 1 56 40Z","#F3F2EC","#8A7A3A",.5)+Ci(60,38,3.2,"#F3F2EC","#8A7A3A",.5)+Moon(38,112,9,"#E9EEF8")+R(66,92,18,10,"#F5F2E6")+Tx(75,100,"TORA",5,"#2B2A33")},
+/* 3 Nữ Hoàng */
+function(i){var s=Sky(i,"#A9D18B","#7DB662");for(var k=0;k<6;k++)s+=Ci(10+k*20,32,13,"#3C7A3A","none");
+ s+=Pa("M92 132C82 112 98 104 90 90L102 90C110 106 104 118 120 132Z","#6FB0DA","none");
+ for(var w=0;w<11;w++)s+=Ln(6+w*11,132,6+w*11,108,"#D9B23A",2)+Ci(6+w*11,107,2,"#E8C547","none");
+ return s+R(38,104,44,10,"#C23B3B")+Pe(60,112,1.5,"#F6EAE4",{crown:"#F2C94C",arm:"out",hair:"#C98A3A"})+
+ Sp(44,40,2.6,"#F7D44E","none",5)+Sp(60,34,2.6,"#F7D44E","none",5)+Sp(76,40,2.6,"#F7D44E","none",5)+
+ Ln(84,56,84,110,"#C9A227",2)+Ci(84,54,4,"#F2C94C","#8A6212")+Pa("M22 92C14 82 28 78 30 86C32 78 46 82 38 92L30 104Z","#D9B23A")+Tx(30,96,"♀",7,"#8A4A1A")},
+/* 4 Hoàng Đế */
+function(i){return Sky(i,"#EA9340","#D9622B")+Pa("M0 90L26 52L52 90Z","#7A3A22","none")+Pa("M70 90L98 56L120 90Z","#8B3A1E","none")+
+ R(32,20,56,100,"#8D9099")+Ci(32,36,5,"#C9C9D0")+Ci(88,36,5,"#C9C9D0")+R(32,112,56,8,"#6E7078")+
+ Pe(60,114,1.5,"#C2262E",{crown:"#E6B422",arm:"out",hair:"#EDEDED"})+Pa("M54 52L60 70L66 52Z","#F4F4F4")+R(48,100,24,14,"#9AA0AA")+
+ Ci(84,76,5,"#E6B422","#8A6212")+Ln(34,66,34,112,"#E6B422",2)+Ci(34,62,4,"none","#E6B422",1.6)+Ln(30,70,38,70,"#E6B422",1.6)},
+/* 5 Giáo Hoàng */
+function(i){return Sky(i,"#7E8DB0","#5E6F98")+R(0,8,15,118,"#8C8C96")+R(105,8,15,118,"#8C8C96")+R(0,8,15,5,"#B3B3BC")+R(105,8,15,5,"#B3B3BC")+
+ Pe(60,100,1.4,"#C2262E",{arm:"up",hair:"#EDEDED"})+Pa("M51 44L54 22L66 22L69 44Z","#E6B422","#8A6212",.6)+Ln(53,34,67,34,"#8A6212",.8)+Ln(52,28,68,28,"#8A6212",.8)+Pa("M54 52L60 66L66 52Z","#F4F4F4")+
+ Ln(88,26,88,100,"#E6B422",2)+Ln(82,34,94,34,"#E6B422",1.8)+Ln(83,40,93,40,"#E6B422",1.8)+Ln(84,46,92,46,"#E6B422",1.8)+
+ Pe(30,128,.6,"#F4F0E6",{hair:"#5A3A1E"})+Pe(92,128,.6,"#B8332F",{hair:"#C9772B"})+Ln(52,108,68,122,"#E6B422",2)+Ln(68,108,52,122,"#C9C9D0",2)},
+/* 6 Cặp Đôi */
+function(i){return Sky(i,"#8CC4EC","#D3EAF6")+Pa("M64 100L86 56L108 100Z","#8A7060")+Pa("M80 62L86 50L92 62Z","#E8602E","none")+Ci(60,26,13,"#F7D44E","#E9A92A")+
+ Pa("M0 100L24 78L48 100Z","#7A9A78","none")+R(0,104,120,28,"#5C9A47","none")+
+ R(14,72,5,38,"#6B4A2A")+Ci(17,64,14,"#3D8A3A")+Ci(10,62,2,"#D9362E","none")+R(100,72,5,38,"#6B4A2A")+Ci(102,64,14,"#2F7A33")+Ci(96,60,2,"#D9362E","none")+Ci(108,68,2,"#D9362E","none")+
+ Wings(60,54,1.15,"#D9362E","#B2231C")+Pe(60,70,.95,"#7A4FB3",{arm:"out",hair:"#C9772B"})+Pe(32,118,.95,"#F0C8A0",{hair:"#6B3E1A",arm:"out"})+Pe(88,118,.95,"#F4CFAE",{hair:"#D9902E",arm:"out"})},
+/* 7 Cỗ Xe */
+function(i){return Sky(i,"#5B8DCC","#A8C8EE")+R(0,56,16,48,"#D8CFC0")+R(104,56,16,48,"#D8CFC0")+R(4,48,8,10,"#C9BFAE")+R(108,48,8,10,"#C9BFAE")+R(0,100,120,8,"#6FA8D6","none")+R(0,120,120,12,"#7FA05A","none")+
+ R(34,26,52,14,"#2F42A0")+Sp(44,33,3.2,"#fff","none",5)+Sp(60,33,3.2,"#fff","none",5)+Sp(76,33,3.2,"#fff","none",5)+R(34,40,3,38,"#C9C9D0")+R(83,40,3,38,"#C9C9D0")+
+ R(34,80,52,28,"#BEC2CC")+Ci(60,94,7,"#E6B422","#8A6212")+Pe(60,86,1.1,"#DDE2EA",{crown:"#E6B422",hair:"#6B3E1A"})+Ln(76,56,80,30,"#E6B422",1.6)+
+ El(24,118,13,7,"#2A2A30")+Ci(36,110,5,"#2A2A30")+El(96,118,13,7,"#F3F3F0")+Ci(84,110,5,"#F3F3F0")},
+/* 8 Sức Mạnh */
+function(i){return Sky(i,"#F4DE7E","#F9EEC0")+Pa("M0 92L30 58L60 92Z","#B9C6DE","none")+Pa("M50 92L86 52L120 92Z","#A9B8D4","none")+R(0,104,120,28,"#6FA85A","none")+
+ Pa("M30 24C22 10 38 8 46 24C54 40 70 40 62 24C54 8 70 10 62 24","none","#5A3A9A",1.6)+
+ Ci(88,88,17,"#C77B20")+Ci(88,88,11,"#E0A040")+Ci(84,86,1.5,K,"none")+Ci(92,86,1.5,K,"none")+Pa("M84 94Q88 98 92 94","none",K,.8)+El(98,108,17,10,"#E0A040")+Pa("M112 108C122 100 120 92 114 90","none","#C77B20",3)+Ln(94,116,94,124,"#C77B20",3)+Ln(104,116,104,124,"#C77B20",3)+
+ Pe(48,116,1.45,"#F8F4EC",{hair:"#C27A2A",arm:"out"})+Ci(48,52,3,"#D9534F")+Ci(43,54,2.4,"#fff")+Ci(53,54,2.4,"#fff")},
+/* 9 Ẩn Sĩ */
+function(i){return Sky(i,"#AEBBCC","#8794A9")+Pa("M0 112L28 68L50 100L76 56L120 112Z","#F2F5F8")+R(0,108,120,24,"#E8EEF4","none")+
+ Pe(54,114,1.5,"#868B96",{arm:"out",hair:"#EDEDED"})+Pa("M45 54A9 9 0 0 1 63 54L64 66L44 66Z","#868B96")+Pa("M51 58L54 80L57 58Z","#F2F2F2")+Ln(26,60,30,66,"#6B4A2A",1.2)+
+ R(20,66,14,18,"#F6E27A")+Sp(27,75,5,"#fff","none",6)+Ln(27,60,27,66,K,1)+Ln(84,38,84,116,"#6B4A2A",2.2)},
+/* 10 Bánh Xe Vận Mệnh */
+function(i){var s=Sky(i,"#4C7FC4","#9CC0EA")+Cl(8,18,.8)+Cl(92,22,.8)+Ci(60,68,37,"#E8B93A")+Ci(60,68,28,"#F7F1D8")+Ci(60,68,24,"none","#C9A227",.8);
+ for(var k=0;k<8;k++){var a=k*Math.PI/4;s+=Ln(60+6*Math.cos(a),68+6*Math.sin(a),60+28*Math.cos(a),68+28*Math.sin(a),"#C9A227",1.6)}
+ for(var q=0;q<8;q++){var b=q*Math.PI/4+Math.PI/8;s+=Ci(60+33*Math.cos(b),68+33*Math.sin(b),2,"#fff","none")}
+ return s+Ci(60,68,6,"#E8B93A","#8A6212")+Ci(60,28,5,"#E8B93A")+Pa("M44 24Q60 16 76 24","none","#8A6212",.8)+Pa("M20 118C34 104 14 96 26 84","none","#2F8A3A",3.4)+Ci(26,82,3,"#2F8A3A")+
+ R(94,106,8,18,"#D9822B")+Ci(98,102,5,"#D9822B")+Pa("M94 98L92 92L96 96Z","#D9822B","none")+
+ Ci(14,12,6,"#F0C8A0")+Pa("M6 14L2 8L8 10Z","#fff","none")+Pa("M106 8L116 12L110 18Z","#6B4A2A")+Ci(14,116,6,"#D9902E")+Ci(106,116,6,"#8A5A2A")+Pa("M100 112L98 106L104 110Z","#fff","none")},
+/* 11 Công Lý */
+function(i){return Sky(i,"#F2D878","#F8EBB0")+R(18,8,84,116,"#6D4A9A","none")+R(4,8,13,116,"#8C8C96")+R(103,8,13,116,"#8C8C96")+
+ Pe(60,116,1.5,"#C2262E",{crown:"#E6B422",arm:"up",hair:"#6B3E1A"})+R(52,70,16,46,"#D84A50","none")+Ln(83,10,83,66,"#DDE2EA",2.6)+Ln(75,38,91,38,"#E6B422",2.2)+
+ Ln(30,84,58,84,"#E6B422",1.6)+Ln(44,84,44,70,"#E6B422",1.6)+Pa("M30 84L25 98H35Z","#E6B422")+Pa("M58 84L53 98H63Z","#E6B422")},
+/* 12 Người Treo Ngược */
+function(i){return Sky(i,"#8CC6EA","#D0E8F4")+R(0,112,120,20,"#6FA85A","none")+R(12,16,96,8,"#6B4A2A")+R(12,16,9,104,"#6B4A2A")+R(99,16,9,104,"#6B4A2A")+Ci(16,16,3,"#4E9A3B","none")+Ci(104,16,3,"#4E9A3B","none")+
+ Ln(60,24,60,38,"#E8D9B0",2)+Ln(60,38,60,60,"#C9302C",5.5)+Pa("M60 46L47 52L60 60","none","#C9302C",5)+Ci(60,38,3,"#E8B43A","none")+
+ Pa("M52 60L68 60L66 86L54 86Z","#2C5DB0")+Pa("M54 66L48 78L60 82","none","#2C5DB0",3.4)+Ci(60,94,6,"#F0C8A0")+Pa("M54 94A6 6 0 0 0 66 94Z","#E8C25A","none")+Ci(60,94,11,"none","#F2C94C",1.6)},
+/* 13 Thần Chết */
+function(i){return Sky(i,"#F4E8C0","#FBF4DC")+R(76,68,8,34,"#B8B0A0")+R(100,68,8,34,"#B8B0A0")+Ci(92,78,9,"#F7C93E","none")+R(0,100,120,8,"#9CC0DA","none")+R(0,108,120,24,"#CFC09A","none")+
+ Ln(36,34,36,108,"#2B2A33",1.6)+R(36,34,24,18,"#1E1E24")+Ci(48,43,5,"#fff","#C9C9D0",.5)+Ci(48,43,2,"#1E1E24","none")+
+ Ho(62,94,1.1,"#F4F4F2",1)+Pe(58,92,.95,"#1E1E24",{skin:"#F2F2F2",hair:"#1E1E24",arm:"up"})+Ln(76,66,76,40,"#C9C9D0",1.2)+Pe(100,128,.5,"#E9E4D8",{})+Pe(16,128,.5,"#B8332F",{})},
+/* 14 Tiết Chế */
+function(i){return Sky(i,"#FAF3DA","#F3E3B0")+Ci(60,22,20,"#F7E39A","none")+Pa("M0 112L40 90L70 112Z","#B6C4B0","none")+Pa("M92 130L98 86L106 130Z","#D9CBA0","none")+Sp(98,76,4,"#F2C94C","none",6)+R(0,112,120,20,"#7FB05C","none")+El(54,120,34,9,"#7FB2DA","none")+
+ Wings(60,56,1.4,"#F4F4F4","#E5A53A")+Pe(60,116,1.4,"#F4F4F4",{hair:"#E5A53A",arm:"out"})+R(54,70,12,6,"#4C74C9","none")+Pa("M56 66L60 72L64 66Z","none","#E5A53A",.8)+
+ symArt("cups",36,86,.26)+symArt("cups",84,92,.26)+Pa("M40 88C60 74 70 86 80 94","none","#6FA8D6",2.2)+Ci(14,118,3,"#6B4AA0","none")+Ci(22,122,3,"#6B4AA0","none")+Ci(104,120,3,"#6B4AA0","none")},
+/* 15 Ác Quỷ */
+function(i){var s=Sky(i,"#171717","#2D2D33")+R(34,92,52,30,"#5A5A62")+R(34,92,52,4,"#6E6E76");
+ return s+Wings(60,50,1.5,"#3A3A46","#22222A")+Pe(60,92,1.4,"#6B6B86",{skin:"#8C8CA6",hair:"#222",arm:"up"})+Pa("M52 44L47 32L55 40Z","#E8E8E8")+Pa("M68 44L73 32L65 40Z","#E8E8E8")+
+ Sp(60,22,6,"none","#E6B422",5)+Ln(76,40,76,56,"#E8832E",2)+Pa("M72 40C74 30 78 34 80 40Z","#F29A3A","none")+
+ Pe(40,128,.6,"#F0C8A0",{hair:"#5A3A1E"})+Pe(80,128,.6,"#F4CFAE",{hair:"#8A3A1A"})+Pa("M36 118Q30 124 34 130","none","#C23B3B",1.2)+Pa("M44 112Q56 108 60 100","none","#9AA0AA",1.2)+Pa("M76 112Q64 108 60 100","none","#9AA0AA",1.2)},
+/* 16 Tòa Tháp */
+function(i){var s=Sky(i,"#14152A","#34365A");
+ s+=Pa("M0 118L30 98L60 120L90 102L120 118V132H0Z","#0E0F1C","none")+R(44,44,32,74,"#A8A8B4")+R(40,40,40,8,"#8C8C98")+R(52,62,9,11,"#F7B33A")+R(52,86,9,11,"#F7B33A")+R(66,74,7,10,"#F7B33A")+
+ Pa("M46 44C42 30 54 32 50 18C62 26 62 36 54 44Z","#F28A2E","none")+Pa("M66 44C66 34 74 36 72 26C82 34 78 42 74 44Z","#F7B33A","none")+
+ Pa("M96 2L84 36L94 36L76 74L90 48L82 48Z","#F7E04A","#fff",.6)+Pa("M62 26L64 14L70 20L76 12L78 26Z","#E6B422","#8A6212",.6)+
+ Ci(24,52,4,"#F0C8A0")+Pa("M24 56L16 76L30 70Z","#3B66C2")+Ci(100,86,4,"#F0C8A0")+Pa("M100 90L110 108L94 104Z","#C23B3B");
+ for(var k=0;k<10;k++)s+=Ci(14+k*10+(k%3)*3,26+((k*17)%60),1.5,"#F7D44E","none");
+ return s},
+/* 17 Ngôi Sao */
+function(i){var s=Sky(i,"#78A9E0","#BFDDF3")+Sp(60,24,15,"#F7D44E","#C9A227",8)+Sp(22,20,5,"#F7D44E","none",8)+Sp(98,22,5,"#F7D44E","none",8)+Sp(14,50,5,"#F7D44E","none",8)+Sp(106,52,5,"#F7D44E","none",8)+Sp(34,66,4.4,"#F7D44E","none",8)+Sp(86,68,4.4,"#F7D44E","none",8)+Sp(60,52,4.4,"#F7D44E","none",8);
+ return s+R(0,100,120,32,"#7DB05C","none")+El(74,114,34,10,"#5C9AD6","none")+Pa("M30 112L38 84C40 72 52 72 54 84L58 112Z","#F2CBA9")+Ci(44,70,6,"#F2CBA9")+Pa("M38 68C36 80 44 90 50 100L50 70C48 62 40 62 38 68Z","#E8B43A","none")+
+ Pa("M52 84L68 100","none","#F2CBA9",3.4)+Pa("M40 90L26 104","none","#F2CBA9",3.4)+R(66,96,8,10,"#C98A4A")+R(22,102,8,10,"#C98A4A")+Pa("M70 106Q76 112 84 112","none","#6FB0F0",2.4)+Pa("M26 112Q22 118 18 120","none","#6FB0F0",2.4)+R(100,70,3,34,"#6B4A2A")+Ci(101,64,9,"#3C7A3A","none")},
+/* 18 Mặt Trăng */
+function(i){var s=Sky(i,"#1B2455","#35468A")+Ci(60,32,20,"#F6F0C8","#C9B84A")+Ci(66,32,14,"#EEE4A8","none")+Ci(56,30,1.4,"#8A7A3A","none")+Ln(55,38,62,38,"#8A7A3A",1)+
+ R(6,60,18,44,"#8E8F9C")+R(2,56,26,6,"#7C7D8A")+R(96,60,18,44,"#8E8F9C")+R(92,56,26,6,"#7C7D8A")+
+ Pa("M52 132C56 112 66 106 60 86C58 78 62 72 60 68L66 68C70 78 66 84 70 92C76 108 70 118 76 132Z","#D9CBA0","none")+R(30,118,60,14,"#3F6FB5","none")+
+ El(60,124,7,4.5,"#E0603A")+Pa("M52 122L46 114L50 112Z","#E0603A")+Pa("M68 122L74 114L70 112Z","#E0603A")+
+ El(30,102,9,5,"#B9A27A")+Ci(24,96,4,"#B9A27A")+Pa("M21 93L20 87L25 91Z","#B9A27A")+El(92,102,9,5,"#8E96A0")+Ci(98,96,4,"#8E96A0")+Pa("M101 93L102 87L97 91Z","#8E96A0");
+ for(var k=0;k<9;k++)s+=Ci(30+k*8,48+((k*23)%34),1.5,"#F7D44E","none");
+ return s},
+/* 19 Mặt Trời */
+function(i){var s=Sky(i,"#79C0EE","#CFE9F7");
+ for(var k=0;k<12;k++){var a=k*Math.PI/6;s+=Ln(60+20*Math.cos(a),26+20*Math.sin(a),60+28*Math.cos(a),26+28*Math.sin(a),"#F2A62A",2.4)}
+ s+=Ci(60,26,18,"#F7B731","#D98A1A")+Ci(54,24,1.6,K,"none")+Ci(66,24,1.6,K,"none")+Pa("M54 32Q60 37 66 32","none",K,.9)+R(0,68,120,28,"#C8C2B2")+R(0,66,120,4,"#B4AE9E","none");
+ for(var f=0;f<6;f++)s+=Ln(12+f*20,70,12+f*20,62,"#4E9A3B",1.6)+Ci(12+f*20,58,8,"#F7C32A","#C98A10",.6)+Ci(12+f*20,58,3.4,"#7A4B22","none");
+ return s+R(0,96,120,36,"#7FB05C","none")+Ln(76,62,76,100,"#6B4A2A",1.6)+R(76,62,18,11,"#D9362E")+Ho(58,112,1.05,"#F6F6F4",1)+Pe(58,100,.7,"#F0C8A0",{hair:"#F2C94C",arm:"up"})+Ln(56,62,52,52,"#D9362E",2)},
+/* 20 Phán Xét */
+function(i){var s=Sky(i,"#AECBEA","#DCEBF7")+Cl(4,22,.8)+Cl(92,18,.9)+Pa("M0 96L24 72L48 96L72 66L96 96L120 80V108H0Z","#7F8FA8","none")+R(0,104,120,28,"#5C8AC0","none");
+ s+=Wings(60,36,1.5,"#F4F4F4","#E5C96A")+Pe(60,60,1.2,"#F7F4EA",{hair:"#E5A53A",arm:"out"})+Pa("M72 26L100 18L100 36Z","#E6B422","#8A6212",.6)+R(94,26,16,14,"#fff")+R(100,28,4,10,"#D9362E","none")+R(96,31,12,3,"#D9362E","none");
+ var xs=[22,60,98];for(var k=0;k<3;k++)s+=R(xs[k]-12,112,24,12,"#B9B9C2")+Pe(xs[k],118,.65,"#D8D8DE",{arm:"both",hair:"#8A7A6A"});
+ return s},
+/* 21 Thế Giới */
+function(i){return Sky(i,"#CBE6F3","#EAF4F8")+El(60,66,29,48,"none","#4C9A4A",6)+El(60,66,29,48,"none","#8CC476",1.4)+Ci(60,18,4,"#D9362E")+Ci(60,114,4,"#D9362E")+Pa("M56 20L64 20L60 28Z","#D9362E","none")+Pa("M56 112L64 112L60 104Z","#D9362E","none")+
+ Pa("M60 42C84 56 36 70 62 96","none","#8A4FB3",3.4)+Pe(60,100,.85,"#F0C8A0",{hair:"#6B3E1A",arm:"out"})+Ln(40,74,38,52,"#fff",1.6)+Ln(80,74,82,52,"#fff",1.6)+
+ Ci(16,16,6,"#F0C8A0")+Pa("M8 20L2 14L10 14Z","#fff","none")+Pa("M98 14L112 10L114 22Z","#8A5A2A")+Ci(16,118,7,"#D9902E")+Ci(11,112,2.4,"#B86A1B","none")+Ci(104,118,7,"#8A5A2A")+Pa("M98 112L96 106L102 110Z","#E8E8E8")+Pa("M110 112L112 106L106 110Z","#E8E8E8")}
+];
+
+/* ---- Ẩn Phụ ---- */
+var PIP={
+2:[[60,36],[60,94]],3:[[60,26],[60,66],[60,106]],4:[[36,38],[84,38],[36,94],[84,94]],5:[[36,36],[84,36],[60,66],[36,96],[84,96]],
+6:[[38,30],[82,30],[38,66],[82,66],[38,102],[82,102]],7:[[38,30],[82,30],[60,48],[38,66],[82,66],[38,102],[82,102]],
+8:[[38,28],[82,28],[60,47],[38,66],[82,66],[60,85],[38,104],[82,104]],9:[[36,26],[84,26],[36,52],[84,52],[60,66],[36,80],[84,80],[36,106],[84,106]],
+10:[[36,26],[84,26],[36,52],[84,52],[60,38],[60,94],[36,80],[84,80],[36,106],[84,106]]
+};
+var SUITBG={wands:["#F3D677","#F8E8B0","#D9B56A"],cups:["#BFE0F2","#E6F3FA","#6FA8D6"],swords:["#8F9CB0","#C9D1DD","#7C8799"],pentacles:["#BFE0F2","#E9F4F0","#6FA85A"]};
+function suitBG(id,g){
+  var c=SUITBG[g],s=Sky(id,c[0],c[1]);
+  if(g==="wands")s+=Pa("M0 104L30 90L60 104L90 88L120 104V132H0Z","#E5C97E","none")+R(0,104,120,28,c[2],"none");
+  else if(g==="cups"){s+=R(0,96,120,36,c[2],"none");for(var k=0;k<5;k++)s+=Pa("M"+(k*26-6)+" 108Q"+(k*26+7)+" 102 "+(k*26+20)+" 108","none","#CFE6F5",1.2)}
+  else if(g==="swords")s+=Cl(6,106,1.2,"#EEF1F6")+Cl(84,112,1,"#EEF1F6")+Cl(46,16,.8,"#E4E8EF");
+  else s+=R(0,100,120,32,c[2],"none")+Pa("M0 100Q30 84 60 100T120 100","none","#4E8A3C",1.2);
+  return s;
+}
+var CT={wands:"#D9822B",cups:"#3C78C9",swords:"#7B8DB5",pentacles:"#4E9A4B"};
+var HORSE={wands:"#B5662A",cups:"#F2F2F0",swords:"#F2F2F0",pentacles:"#34343C"};
+function minorArt(c){
+  var g=c.group,r=c.rank,s=suitBG(c.id,g),n=r+1;
+  if(r===0){
+    s+=Cl(70,16,1.2,"#fff")+Pa("M96 28C88 34 78 36 70 44L64 50L74 56L80 50C88 46 98 40 104 30Z","#F0C8A0")+Pa("M64 50L58 54","none","#F0C8A0",5)+symArt(g,58,76,.62);
+    if(g==="pentacles"||g==="cups")for(var k=0;k<6;k++)s+=Ci(16+k*18,100+(k%2)*10,1.8,"#F7D44E","none");
+    return s;
+  }
+  if(r<=9){
+    if(g==="swords"&&n===3)return s+Pa("M60 100C26 76 26 38 46 38C54 38 60 44 60 50C60 44 66 38 74 38C94 38 94 76 60 100Z","#D9362E","#7A1A1A",1.4)+symArt("swords",60,64,.82)+symArt("swords",44,62,.7,-16)+symArt("swords",76,62,.7,16);
+    if(g==="cups"&&n===10)s+=Pa("M10 62A50 50 0 0 1 110 62","none","#D9362E",3)+Pa("M16 62A44 44 0 0 1 104 62","none","#F2A62A",3)+Pa("M22 62A38 38 0 0 1 98 62","none","#F7D44E",3)+Pa("M28 62A32 32 0 0 1 92 62","none","#5CB05C",3)+Pa("M34 62A26 26 0 0 1 86 62","none","#5C8AD6",3);
+    var P=PIP[n],sc=n<=3?.42:(n<=6?.34:.28),rot=0;
+    for(var k=0;k<P.length;k++){rot=(g==="wands"&&n>=4)?((k%2)?-12:12):((g==="swords"&&n>=4)?((k%2)?-8:8):0);s+=symArt(g,P[k][0],P[k][1],sc,rot)}
+    return s;
+  }
+  var robe=CT[g],cx=60;
+  if(r===10){ // Thị Vệ
+    s+=Pe(58,116,1.7,robe,{arm:"up",hair:"#7A4B22"})+Pa("M47 40A12 6 0 0 1 71 40L69 46L49 46Z",robe,K,.8)+Ln(60,34,64,24,"#D93030",2)+symArt(g,88,40,.38,g==="swords"?0:0);
+  }else if(r===11){ // Hiệp Sĩ
+    s+=Ho(58,92,1.45,HORSE[g],1)+Pe(54,90,1.05,robe,{arm:"up",hair:"#5A3A1E"})+Pa("M48 41A8 8 0 0 1 64 41L64 46L48 46Z","#B8BEC8")+Ln(56,36,52,26,"#D93030",2.6)+symArt(g,96,34,.38);
+  }else{ // Hoàng Hậu / Vua
+    var king=r===13;
+    s+=R(30,16,60,108,king?"#7A6BA8":"#8A7DB5","none")+R(30,16,60,6,"#C9A227","none")+R(28,114,64,10,"#6E6290")+
+      Pe(58,116,1.6,robe,{crown:"#E6B422",arm:"up",hair:king?"#4A3A2A":"#8A5A2A"})+R(50,70,16,46,"#F1E7C8","none")+symArt(g,88,52,.4);
+    if(king)s+=Pa("M52 50L58 66L64 50Z","#4A3A2A");
+    else s+=Pa("M50 52L46 70L52 62Z","#8A5A2A","none")+Pa("M66 52L70 70L64 62Z","#8A5A2A","none");
+  }
+  return s;
+}
+function artSVG(c){
+  var inner=c.group==="major"?ART_MAJOR[c.num](c.id):minorArt(c);
+  return '<svg class="art" viewBox="0 0 120 132" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+inner+'</svg>';
+}
+function faceHTML(c,rev){
+  var cls="tcard"+(c.group==="major"?"":" s-"+c.group)+(rev?" rot":"");
+  var top=c.group==="major"?c.rom:c.label;
+  return '<div class="'+cls+'"><div class="tc-in"><span class="tc-top">'+top+'</span>'+artSVG(c)+'<span class="tc-nm">'+esc(c.vi)+'</span></div></div>';
+}
+function flipCard(c,rev,flipped){
+  return '<div class="scene"><div class="c3d'+(flipped?' flipped':'')+'"><div class="cback"></div><div class="front">'+faceHTML(c,rev)+'</div></div></div>';
+}
+
+/* ---- trạng thái ---- */
+var S={topic:"tq",spread:"3",allowRev:true,q:"",order:[],picked:[],busy:false};
+function el(id){return document.getElementById(id)}
+
+function initForm(){
+  el("topics").innerHTML=TOPICS.map(function(t,i){return '<label class="chip"><input type="radio" name="topic" value="'+t[0]+'"'+(i===0?' checked':'')+'><span>'+t[1]+'</span></label>'}).join("");
+  el("spreads").innerHTML=Object.keys(SPREADS).map(function(k){var s=SPREADS[k];return '<label class="sp"><input type="radio" name="spread" value="'+k+'"'+(k==="3"?' checked':'')+'><div><b>'+s.name+'</b><small>'+s.desc+'</small></div></label>'}).join("");
+  el("fan").innerHTML=[17,18,19].map(function(i){return faceHTML(DECK[i],false)}).join("");
+}
+function show(step){["st-setup","st-pick","st-result"].forEach(function(id){el(id).hidden=(id!==step)});window.scrollTo(0,0)}
+
+el("setup").addEventListener("submit",function(e){
+  e.preventDefault();
+  S.q=el("q").value.trim();
+  S.topic=document.querySelector('input[name="topic"]:checked').value;
+  S.spread=document.querySelector('input[name="spread"]:checked').value;
+  S.allowRev=el("allowRev").checked;
+  startPick();
+});
+function startPick(){
+  S.order=shuffle(DECK);S.picked=[];S.busy=false;
+  var n=SPREADS[S.spread].pos.length;
+  el("pickHelp").textContent="Hít một hơi, nghĩ về câu hỏi của bạn, rồi chọn "+n+" lá bài bạn thấy bị thu hút nhất. Bộ bài đã được xào ngẫu nhiên.";
+  el("deck").innerHTML=S.order.map(function(c,i){return '<button type="button" class="mini cback" data-i="'+i+'" aria-label="Lá bài úp số '+(i+1)+'"></button>'}).join("");
+  renderPickSlots();show("st-pick");
+}
+function renderPickSlots(){
+  var P=SPREADS[S.spread].pos,n=P.length;
+  el("pickSlots").innerHTML=P.map(function(p,i){
+    var body=S.picked[i]?'<div class="cback" style="aspect-ratio:2/3"></div>':'<div class="empty">'+(i+1)+'</div>';
+    return '<div class="slot"><div class="slot-l">'+p[0]+'</div>'+body+'</div>';
+  }).join("");
+  el("prog").textContent="Đã chọn "+S.picked.length+"/"+n;
+  el("reveal").disabled=S.picked.length<n;
+  el("pickStatus").textContent=S.picked.length<n?"":"Đã đủ "+n+" lá. Bấm Lật bài khi bạn sẵn sàng.";
+}
+el("deck").addEventListener("click",function(e){
+  var b=e.target.closest(".mini");if(!b||b.disabled)return;
+  var n=SPREADS[S.spread].pos.length;if(S.picked.length>=n)return;
+  var i=+b.dataset.i;b.disabled=true;
+  S.picked.push({card:S.order[i],rev:S.allowRev&&rnd(2)===1});
+  renderPickSlots();
+  if(S.picked.length>=n){Array.prototype.forEach.call(document.querySelectorAll("#deck .mini"),function(m){m.disabled=true});el("reveal").focus()}
+});
+el("redo").addEventListener("click",startPick);
+el("reveal").addEventListener("click",function(){showResult()});
+el("again").addEventListener("click",function(){show("st-setup")});
+
+/* ---- kết quả ---- */
+function summary(cards){
+  var n=cards.length,maj=0,rev=0,cnt={wands:0,cups:0,swords:0,pentacles:0};
+  cards.forEach(function(x){if(x.card.group==="major")maj++;else cnt[x.card.group]++;if(x.rev)rev++});
+  var L=[];
+  if(n===1){L.push(maj?"Lá bài thuộc nhóm Ẩn Chính: chủ đề này đáng để bạn dành thời gian suy ngẫm.":"Lá bài thuộc nhóm Ẩn Phụ: vấn đề nằm trong sinh hoạt thường ngày và bạn có thể chủ động điều chỉnh.")}
+  else if(maj===0)L.push("Không có lá Ẩn Chính nào xuất hiện: câu hỏi xoay quanh những việc thường ngày mà bạn có thể chủ động điều chỉnh.");
+  else if(maj*2>=n)L.push("Có "+maj+"/"+n+" lá Ẩn Chính: đây là giai đoạn quan trọng, những chủ đề lớn đang lên tiếng.");
+  else L.push("Có "+maj+" lá Ẩn Chính xen giữa các lá còn lại. Hãy chú ý nhiều hơn đến thông điệp của lá này.");
+  if(S.allowRev){
+    if(rev===0)L.push(n===1?"Lá bài xuôi: năng lượng thể hiện thẳng và rõ ràng.":"Tất cả các lá đều xuôi: năng lượng thể hiện thẳng và rõ ràng.");
+    else if(rev*2>=n&&n>1)L.push("Có "+rev+"/"+n+" lá ngược: có điều đang bị cản trở hoặc nằm sâu trong nội tâm. Hãy chậm lại và nhìn kỹ hơn.");
+    else L.push(n===1?"Lá bài ngược: hãy xem đây là điều đang diễn ra bên trong hoặc đang bị chậm lại, không phải điềm xấu.":"Có "+rev+" lá ngược: đây là những điểm đang bị chậm lại hoặc cần nhìn vào bên trong.");
+  }
+  var M={wands:"Bộ Gậy xuất hiện nhiều: năng lượng và hành động là trọng tâm.",cups:"Bộ Cốc xuất hiện nhiều: cảm xúc và các mối quan hệ đang chiếm vị trí lớn.",swords:"Bộ Kiếm xuất hiện nhiều: suy nghĩ, lời nói và quyết định cần được chú ý.",pentacles:"Bộ Tiền xuất hiện nhiều: công việc, tiền bạc và những điều thực tế là trọng tâm."};
+  Object.keys(cnt).forEach(function(k){if(cnt[k]>=2)L.push(M[k])});
+  return L;
+}
+function readingText(){
+  var P=SPREADS[S.spread].pos;
+  return S.picked.map(function(x,i){return {p:P[i],x:x}});
+}
+function showResult(){
+  var P=SPREADS[S.spread].pos;
+  el("qEcho").innerHTML='<span class="eyebrow">Câu hỏi</span><blockquote>'+(S.q?esc(S.q):"Không có câu hỏi cụ thể. Đây là thông điệp chung cho bạn.")+'</blockquote><div class="tags"><span class="tag">'+TOPIC_NAME[S.topic]+'</span><span class="tag">'+SPREADS[S.spread].name+'</span></div>';
+  el("resSlots").innerHTML=S.picked.map(function(x,i){
+    return '<div class="slot"><div class="slot-l">'+P[i][0]+'</div>'+flipCard(x.card,x.rev,false)+(x.rev?'<span class="badge-r">Ngược</span>':'')+'</div>';
+  }).join("");
+  var html=S.picked.map(function(x,i){
+    var c=x.card,tip=HINT[S.topic][c.group];
+    return '<article class="rd"><header><span class="pos">'+P[i][0]+'</span><h3>'+esc(c.vi)+'<small>'+esc(c.en)+' · '+(x.rev?"Ngược":"Xuôi")+'</small></h3></header><p class="lead">'+P[i][1]+'.</p><p class="mean">'+esc(x.rev?c.rev:c.up)+'</p><p class="tip">'+tip+'</p></article>';
+  }).join("");
+  var sm=summary(S.picked);
+  html+='<div class="sum"><h3>Nhìn tổng thể</h3>'+sm.map(function(t){return '<p>'+t+'</p>'}).join("")+'<p><b>Câu hỏi để tự hỏi mình:</b> '+REFLECT[S.topic]+'</p><p class="note">Kết quả chỉ mang tính tham khảo và suy ngẫm. Quyết định cuối cùng luôn thuộc về bạn.</p></div>';
+  el("reading").innerHTML=html;
+  el("copyMsg").textContent="";
+  show("st-result");
+  var flips=document.querySelectorAll("#resSlots .c3d");
+  Array.prototype.forEach.call(flips,function(f,i){
+    if(reduce){f.classList.add("flipped");return}
+    setTimeout(function(){f.classList.add("flipped")},350+i*420);
+  });
+}
+function plainText(){
+  var P=SPREADS[S.spread].pos,out=["TAROT TĨNH TÂM","Câu hỏi: "+(S.q||"(không có)"),"Chủ đề: "+TOPIC_NAME[S.topic]+" · "+SPREADS[S.spread].name,""];
+  S.picked.forEach(function(x,i){out.push(P[i][0]+": "+x.card.vi+" ("+x.card.en+") - "+(x.rev?"Ngược":"Xuôi"));out.push(x.rev?x.card.rev:x.card.up);out.push(HINT[S.topic][x.card.group]);out.push("")});
+  summary(S.picked).forEach(function(t){out.push(t)});
+  out.push("Câu hỏi để tự hỏi mình: "+REFLECT[S.topic]);
+  return out.join("\n");
+}
+el("copy").addEventListener("click",function(){
+  var t=plainText(),m=el("copyMsg");
+  function fallback(){
+    try{var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=document.execCommand("copy");document.body.removeChild(ta);m.textContent=ok?"Đã sao chép.":"Không sao chép được. Hãy bôi đen văn bản và sao chép thủ công."}catch(e){m.textContent="Không sao chép được. Hãy bôi đen văn bản và sao chép thủ công."}
+  }
+  try{navigator.clipboard.writeText(t).then(function(){m.textContent="Đã sao chép."},fallback)}catch(e){fallback()}
+});
+
+/* ---- thư viện ---- */
+var FILTERS=[["all","Tất cả"],["major","Ẩn Chính"],["wands","Gậy"],["cups","Cốc"],["swords","Kiếm"],["pentacles","Tiền"]];
+var libF="all";
+function renderLib(){
+  el("libFilter").innerHTML=FILTERS.map(function(f){return '<label class="chip"><input type="radio" name="lf" value="'+f[0]+'"'+(f[0]===libF?' checked':'')+'><span>'+f[1]+'</span></label>'}).join("");
+  var list=DECK.filter(function(c){return libF==="all"||c.group===libF});
+  el("lib").innerHTML=list.map(function(c){return '<button type="button" data-id="'+c.id+'" aria-label="'+esc(c.vi)+'">'+faceHTML(c,false)+'<span class="en">'+esc(c.en)+'</span></button>'}).join("");
+}
+el("libFilter").addEventListener("change",function(e){if(e.target.name==="lf"){libF=e.target.value;renderLib();var r=document.querySelector('input[name="lf"][value="'+libF+'"]');if(r)r.focus()}});
+var lastFocus=null;
+el("lib").addEventListener("click",function(e){var b=e.target.closest("button[data-id]");if(!b)return;openCard(DECK[+b.dataset.id],b)});
+function openCard(c,from){
+  lastFocus=from||null;
+  var g=c.group==="major"?"Ẩn Chính · số "+c.rom:"Bộ "+SUITS[c.group].vi+" · hành "+SUITS[c.group].el+" ("+SUITS[c.group].kw+")";
+  el("mCard").innerHTML=faceHTML(c,false);
+  el("mText").innerHTML='<span class="lab">'+g+'</span><h2 id="mTitle">'+esc(c.vi)+'</h2><p class="hint-s">'+esc(c.en)+'</p><div><span class="lab">Nghĩa xuôi</span><p>'+esc(c.up)+'</p></div><div><span class="lab">Nghĩa ngược</span><p>'+esc(c.rev)+'</p></div>';
+  el("modal").hidden=false;el("mClose").focus();
+}
+function closeModal(){el("modal").hidden=true;if(lastFocus&&document.contains(lastFocus))lastFocus.focus()}
+el("mClose").addEventListener("click",closeModal);
+el("modal").addEventListener("click",function(e){if(e.target===el("modal"))closeModal()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!el("modal").hidden)closeModal()});
+
+/* ---- điều hướng bằng hash ---- */
+var ROUTES=["trai-bai","thu-vien","cach-doc"];
+function route(){
+  var h=location.hash.replace("#","");if(ROUTES.indexOf(h)<0)h="trai-bai";
+  ROUTES.forEach(function(r){el("v-"+r).hidden=(r!==h)});
+  Array.prototype.forEach.call(document.querySelectorAll(".nav a"),function(a){if(a.dataset.r===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(!el("modal").hidden)el("modal").hidden=true;
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+initForm();renderLib();route();
+</script>
+
+</body></html>
